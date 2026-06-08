@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    /* Primary sits between the logo's blue and violet */
+    --primary: 245 72% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 24% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 22% 95%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 245 72% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 22% 91%;
+    --input: 222 22% 90%;
+    --ring: 245 72% 60%;
+    --radius: 0.75rem;
+
+    /* Logo palette */
+    --brand-cyan: 187 86% 53%;   /* #22D3EE */
+    --brand-blue: 217 91% 60%;   /* #3B82F6 */
+    --brand-violet: 271 81% 66%; /* #A855F7 */
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply text-foreground;
+    font-family: "Inter", system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    /* Cool light base with the faintest cyan/violet brand wash */
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(60rem 40rem at 0% -10%, hsl(var(--brand-cyan) / 0.08), transparent 60%),
+      radial-gradient(50rem 40rem at 100% 0%, hsl(var(--brand-violet) / 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    @apply rounded-xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(16,24,40,0.04),0_1px_3px_rgba(16,24,40,0.06)];
+  }
+  .brand-gradient {
+    background-image: linear-gradient(
+      120deg,
+      hsl(var(--brand-cyan)),
+      hsl(var(--brand-blue)) 48%,
+      hsl(var(--brand-violet))
+    );
+  }
+  .text-gradient {
+    background-image: linear-gradient(120deg, hsl(var(--brand-cyan)), hsl(var(--brand-blue)) 45%, hsl(var(--brand-violet)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fade-in 0.18s ease-out;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
